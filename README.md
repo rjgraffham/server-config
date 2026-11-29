@@ -40,6 +40,15 @@ Once these steps are run, Flux will work through the components of the cluster d
 > While most components of the cluster can simply be restored on top of an existing set of files, CloudNativePG clusters prefer to move any existing data aside if they're initialized with a non-empty data volume. For these, it will be necessary to hibernate the clusters, move the old data back into place, and then un-hibernate the clusters.
 
 
+# Architecture
+
+The cluster definition is split into three major kustomizations:
+- `secrets` - All secrets that are supplied by the definition, rather than created at runtime by a component. Encrypted with sops against a recipient age key that must be preloaded on the cluster.
+- `infra` - Non-user-facing parts of the cluster, especially components required by multiple apps.
+- `apps` - User-facing parts of the cluster. Usually come with an ingress, either facing the internet or facing my tailnet.
+<!-- TODO: Mermaid diagram of more indepth architecture layout, including interdependencies and notes on what is created automatically vs defined. -->
+
+
 
 <!-- Footnotes -->
 [^1]: Input hashing and binary caches minimize the actual rebuilds, so it's not as bad as it sounds, but it still at minimum has to evaluate the whole thing. There are probably ways to break out system components so they can be built (and thus updated) separately, but I suspect this would instead run into problems with keeping their nixpkgs sources synchronized.
