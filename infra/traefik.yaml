@@ -79,10 +79,14 @@ spec:
               expose:
                 default: true
               exposedPort: 2222
+          global:
+            aliasHeadersStrategy: reject
           providers:
             kubernetesGateway:
               enabled: true
               experimentalChannel: true
+            kubernetesCRD:
+              safeNaming: true
           service:
             spec:
               type: LoadBalancer
