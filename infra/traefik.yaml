@@ -66,8 +66,10 @@ spec:
         values:
           ports:
             web:
+              port: 8000
               exposedPort: 80
             websecure:
+              port: 8443
               exposedPort: 443
             mqtt:
               port: 1883
