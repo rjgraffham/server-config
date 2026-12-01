@@ -64,10 +64,6 @@ spec:
               name: traefik
               namespace: flux-system
         values:
-          additionalArguments:
-            - "--certificatesresolvers.default.acme.email=psquid@psquid.net"
-            - "--certificatesresolvers.default.acme.storage=/data/acme.json"
-            - "--certificatesresolvers.default.acme.httpchallenge.entrypoint=web"
           ports:
             web:
               exposedPort: 80
