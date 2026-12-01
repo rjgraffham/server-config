@@ -1,0 +1,93 @@
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSet
+metadata:
+  name: traefik
+  namespace: flux-system
+spec:
+  inputs:
+  - version: "^43.0.0"
+  steps:
+  - name: gateway-api-crds  # gateway crds must exist before deploying traefik
+    timeout: 10m
+    resources:
+    - apiVersion: source.toolkit.fluxcd.io/v1
+      kind: GitRepository
+      metadata:
+        name: gateway-api-crds
+        namespace: flux-system
+      spec:
+        interval: 12h
+        url: https://github.com/kubernetes-sigs/gateway-api
+        ref:
+          tag: v1.7.0
+    - apiVersion: kustomize.toolkit.fluxcd.io/v1
+      kind: Kustomization
+      metadata:
+        name: gateway-api-crds
+        namespace: flux-system
+      spec:
+        interval: 1h
+        sourceRef:
+          kind: GitRepository
+          name: gateway-api-crds
+        path: ./config/crd/experimental
+        prune: true
+        wait: true
+  - name: traefik
+    timeout: 30m
+    resources:
+    - apiVersion: source.toolkit.fluxcd.io/v1
+      kind: HelmRepository
+      metadata:
+        name: traefik
+        namespace: flux-system
+      spec:
+        interval: 30m
+        url: https://traefik.github.io/charts
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: traefik
+        namespace: flux-system
+      spec:
+        interval: 30m
+        releaseName: traefik
+        targetNamespace: traefik
+        install:
+          createNamespace: true
+        chart:
+          spec:
+            chart: traefik
+            version: << inputs.version | quote >>
+            sourceRef:
+              kind: HelmRepository
+              name: traefik
+              namespace: flux-system
+        values:
+          additionalArguments:
+            - "--certificatesresolvers.default.acme.email=psquid@psquid.net"
+            - "--certificatesresolvers.default.acme.storage=/data/acme.json"
+            - "--certificatesresolvers.default.acme.httpchallenge.entrypoint=web"
+          ports:
+            web:
+              exposedPort: 80
+            websecure:
+              exposedPort: 443
+            mqtt:
+              port: 1883
+              expose:
+                default: true
+              exposedPort: 1883
+            git:
+              port: 2222
+              expose:
+                default: true
+              exposedPort: 2222
+          providers:
+            kubernetesGateway:
+              enabled: true
+              experimentalChannel: true
+          service:
+            spec:
+              type: LoadBalancer
+              allocateLoadBalancerNodePorts: false
