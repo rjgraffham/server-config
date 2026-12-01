@@ -5,6 +5,7 @@ resources:
 - flux-operator.yaml
 - garage.yaml
 - tailscale-operator.yaml
+- traefik.yaml
 - mosquitto
 - victoria-metrics
 - backup
