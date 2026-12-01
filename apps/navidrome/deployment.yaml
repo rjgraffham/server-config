@@ -29,6 +29,8 @@ spec:
         env:
         - name: ND_JELLYFIN_ENABLED
           value: "true"
+        - name: ND_LYRICSPRIORITY
+          value: ".ttml,.yaml,.yml,.elrc,.lrc,.srt,.txt,embedded,nd-lyrics"
         volumeMounts:
         - name: data
           mountPath: /data
