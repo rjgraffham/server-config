@@ -1,0 +1,32 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: git-ssh
+  namespace: forgejo
+spec:
+  parentRef:
+    name: default-gateway
+    namespace: default
+  listeners:
+  - name: git-ssh
+    protocol: TCP
+    port: 2222
+    allowedRoutes:
+      namespaces:
+        from: All
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: TCPRoute
+metadata:
+  name: git-ssh
+  namespace: forgejo
+spec:
+  parentRefs:
+  - kind: ListenerSet
+    name: git-ssh
+    port: 2222
+  rules:
+  - backendRefs:
+    - kind: Service
+      name: git-ssh
+      port: 2222

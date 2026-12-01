@@ -1,0 +1,16 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: default-gateway
+  namespace: default
+spec:
+  gatewayClassName: traefik
+  defaultScope: All
+  listeners:  # dummy localhost listener by default, as an empty list is not allowed
+  - name: http-localhost
+    protocol: HTTP
+    port: 80
+    hostname: localhost
+  allowedListeners:  # allow other listeners to be attached
+    namespaces:
+      from: All

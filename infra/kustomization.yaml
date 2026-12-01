@@ -2,6 +2,7 @@ resources:
 - cloudflare-issuer.yaml
 - cnpg-operator.yaml
 - cnpg-imagecatalog.yaml
+- default-gateway.yaml
 - flux-operator.yaml
 - garage.yaml
 - tailscale-operator.yaml

@@ -1,0 +1,33 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: mqtt
+  namespace: mosquitto
+spec:
+  parentRef:
+    name: default-gateway
+    namespace: default
+  listeners:
+  - name: mqtt
+    protocol: TCP
+    port: 1883
+    allowedRoutes:
+      namespaces:
+        from: All
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: TCPRoute
+metadata:
+  name: mqtt
+  namespace: mosquitto
+spec:
+  parentRefs:
+  - kind: ListenerSet
+    name: mqtt
+    port: 1883
+  rules:
+  - backendRefs:
+    - kind: Service
+      name: mqtt
+      port: 1883
+
