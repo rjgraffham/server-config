@@ -19,7 +19,7 @@ spec:
               defaultMode: 0600
           containers:
           - name: runner
-            image: ghcr.io/rjgraffham/backup-runner:latest@sha256:d94c0d6a2c35597a2dc13752857607d699b328edf0a219cdb08569d0c5838fd4
+            image: ghcr.io/rjgraffham/backup-runner:latest@sha256:a60f782739b86d55603a9d9e585c5ca98747294b78991adf36889787b1ccc6c8
             volumeMounts:
             - name: data
               mountPath: /data
