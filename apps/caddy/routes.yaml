@@ -1,0 +1,18 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web
+  namespace: caddy
+spec:
+  parentRefs:
+  - kind: Gateway
+    name: default-gateway
+    namespace: default
+  hostnames:
+  - psquid.net
+  - "*.psquid.net"
+  rules:
+  - backendRefs:
+    - kind: Service
+      name: web
+      port: 80

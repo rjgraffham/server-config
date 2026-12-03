@@ -4,5 +4,4 @@ resources:
 - host-volume-syncthing.yaml
 - deployment.yaml
 - service.yaml
-- cert.yaml
-- ingress.yaml
+- routes.yaml
