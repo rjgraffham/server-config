@@ -1,0 +1,43 @@
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSet
+metadata:
+  name: vertical-pod-autoscaler
+  namespace: flux-system
+spec:
+  inputs:
+  - version: "^0.18.0"
+  resources:
+  - apiVersion: source.toolkit.fluxcd.io/v1
+    kind: HelmRepository
+    metadata:
+      name: vertical-pod-autoscaler
+      namespace: flux-system
+    spec:
+      interval: 30m
+      url: https://kubernetes.github.io/autoscaler
+  - apiVersion: helm.toolkit.fluxcd.io/v2
+    kind: HelmRelease
+    metadata:
+      name: vertical-pod-autoscaler
+      namespace: flux-system
+    spec:
+      interval: 30m
+      releaseName: vertical-pod-autoscaler
+      targetNamespace: vpa
+      install:
+        createNamespace: true
+      chart:
+        spec:
+          chart: vertical-pod-autoscaler
+          version: << inputs.version | quote >>
+          sourceRef:
+            kind: HelmRepository
+            name: vertical-pod-autoscaler
+            namespace: flux-system
+      values:
+        admissionController:
+          enabled: false
+        recommender:
+          enabled: true
+        updater:
+          enabled: false
