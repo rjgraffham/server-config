@@ -6,3 +6,4 @@ resources:
 - ingress.yaml
 - metrics.yaml
 - tcp-udp-broadcast-relay.yaml
+- vpa.yaml

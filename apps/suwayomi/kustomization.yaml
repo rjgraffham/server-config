@@ -5,3 +5,4 @@ resources:
 - service.yaml
 - routes.yaml
 - ereadifier
+- vpa.yaml

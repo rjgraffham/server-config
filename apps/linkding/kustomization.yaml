@@ -5,3 +5,4 @@ resources:
 - service.yaml
 - routes.yaml
 - database.yaml
+- vpa.yaml
