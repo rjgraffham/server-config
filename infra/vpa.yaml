@@ -39,5 +39,6 @@ spec:
           enabled: false
         recommender:
           enabled: true
+          replicas: 1
         updater:
           enabled: false
