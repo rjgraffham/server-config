@@ -40,5 +40,8 @@ spec:
         recommender:
           enabled: true
           replicas: 1
+          extraArgs:
+          - "--pod-recommendation-min-cpu-millicores=1"
+          - "--pod-recommendation-min-memory-mb=1"
         updater:
           enabled: false
