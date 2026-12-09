@@ -18,7 +18,7 @@ spec:
         runAsGroup: 1000
       containers:
       - name: ereadifier
-        image: ghcr.io/rjgraffham/ereadifier:latest@sha256:3dea5d366c19b1610b41097c2c3e97cb11bc6eb36a82c63941e2d61ff04a9f0a
+        image: ghcr.io/rjgraffham/ereadifier:latest@sha256:cc29035aac525830855bd6cec93006ded46633c1ebb44f1bc84b577c2a6fbe23
         env:
         - name: EREADIFIER_DIMENSIONS
           value: clara
