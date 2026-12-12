@@ -1,4 +1,5 @@
 resources:
+- authelia
 - cloudflare-issuer.yaml
 - cnpg-operator.yaml
 - cnpg-imagecatalog.yaml

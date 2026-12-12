@@ -1,0 +1,6 @@
+resources:
+- namespace.yaml
+- host-volume.yaml
+- database.yaml
+- helm-repo.yaml
+- helm-release.yaml
