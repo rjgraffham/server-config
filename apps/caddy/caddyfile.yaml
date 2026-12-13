@@ -10,6 +10,12 @@ data:
       auto_https off
     }
     
+    (proto_to_scheme) {
+      # clone X-Forwarded-Proto to X-Forwarded-Scheme, for use in reverse_proxy
+      # and forward_auth blocks if the backend only understands Scheme
+      header_up X-Forwarded-Scheme {http.request.header.X-Forwarded-Proto}
+    }
+    
     :1234 {
       # respond with success to /healthz on port 1234, to allow k8s to see when caddy is ready
       respond /healthz 200
@@ -77,6 +83,9 @@ data:
       @protected not path /share/* /rest/*
     
       forward_auth @protected authelia.authelia.svc.cluster.local {
+        # authelia does not check X-Forwarded-Proto
+        import proto_to_scheme
+
         uri /api/authz/forward-auth
         copy_headers Remote-User
       }
