@@ -60,3 +60,50 @@ spec:
   allowedListeners:  # allow other listeners to be attached if necessary
     namespaces:
       from: All
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: non-terminating-gateway
+  namespace: default
+spec:
+  gatewayClassName: traefik
+  listeners:
+  - name: nt-http-bare-domain
+    protocol: HTTP
+    port: 8000
+    hostname: psquid.net
+    allowedRoutes:
+      namespaces:
+        from: All
+  - name: nt-http-wildcard
+    protocol: HTTP
+    port: 8000
+    hostname: "*.psquid.net"
+    allowedRoutes:
+      namespaces:
+        from: All
+  - name: nt-https-bare-domain
+    protocol: HTTPS
+    port: 8443
+    hostname: psquid.net
+    tls:
+      mode: Passthrough
+      certificateRefs:
+      - kind: Secret
+        name: gateway-tls
+    allowedRoutes:
+      namespaces:
+        from: All
+  - name: nt-https-wildcard
+    protocol: HTTPS
+    port: 8443
+    hostname: "*.psquid.net"
+    tls:
+      mode: Passthrough
+      certificateRefs:
+      - kind: Secret
+        name: gateway-tls
+    allowedRoutes:
+      namespaces:
+        from: All

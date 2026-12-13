@@ -6,14 +6,12 @@ metadata:
 data:
   Caddyfile: |
     {
-      # k8s ingress is already terminating TLS and cert-manager is already acquiring certs
-      auto_https off
+      # cert-manager is managing certs
+      auto_https disable_certs
     }
     
-    (proto_to_scheme) {
-      # clone X-Forwarded-Proto to X-Forwarded-Scheme, for use in reverse_proxy
-      # and forward_auth blocks if the backend only understands Scheme
-      header_up X-Forwarded-Scheme {http.request.header.X-Forwarded-Proto}
+    (kubernetes_tls) {
+      include kubernetes_tls
     }
     
     :1234 {
@@ -21,16 +19,22 @@ data:
       respond /healthz 200
     }
     
-    http://www.psquid.net {
+    www.psquid.net {
+      include kubernetes_tls
+
       redir https://{labels.1}.{labels.0}{uri}
     }
     
-    http://psquid.net {
+    psquid.net {
+      include kubernetes_tls
+
       root /srv/sites/www.psquid.net
       file_server
     }
     
-    http://dl.psquid.net {
+    dl.psquid.net {
+      include kubernetes_tls
+
       @cors-all path /uikit/* *.eot *.ttf *.woff *.woff2
     
       root /srv/sites/dl.psquid.net/html
@@ -41,13 +45,17 @@ data:
       }
     }
     
-    http://dl-public.psquid.net {
+    dl-public.psquid.net {
+      include kubernetes_tls
+
       root /srv/sites/dl-public.psquid.net/html
       file_server browse
     }
 
-    http://abs.psquid.net, http://kavita.psquid.net, http://linkding.psquid.net, http://reader.psquid.net, http://yomi.psquid.net, http://git.psquid.net, http://jellyfin.psquid.net {
+    abs.psquid.net, kavita.psquid.net, linkding.psquid.net, reader.psquid.net, yomi.psquid.net, git.psquid.net, jellyfin.psquid.net {
         # all sites expected to be served by ingresses - i.e., if it got here, that ingress is down
+      include kubernetes_tls
+
       handle /sitespecial.css {
         root * /srv/sites/html
         file_server
@@ -60,8 +68,10 @@ data:
       }
     }
 
-    http://ha.psquid.net, http://immich.psquid.net {
+    ha.psquid.net, immich.psquid.net {
         # formerly present but now retired sites
+      include kubernetes_tls
+
       handle /sitespecial.css {
         root * /srv/sites/html
         file_server
@@ -74,7 +84,9 @@ data:
       }
     }
     
-    http://music.psquid.net {
+    music.psquid.net {
+      include kubernetes_tls
+
       # strip Remote-User if provided by client
       request_header -Remote-User
     
@@ -83,9 +95,6 @@ data:
       @protected not path /share/* /rest/*
     
       forward_auth @protected authelia.authelia.svc.cluster.local {
-        # authelia does not check X-Forwarded-Proto
-        import proto_to_scheme
-
         uri /api/authz/forward-auth
         copy_headers Remote-User
       }
@@ -98,8 +107,10 @@ data:
       }
     }
     
-    :80 {
+    * {
       # catchall for any request not matched by a vhost above
+      include kubernetes_tls
+
       handle /sitespecial.css {
         root * /srv/sites/html
         file_server

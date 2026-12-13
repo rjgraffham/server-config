@@ -20,6 +20,9 @@ spec:
       - name: caddyfile
         configMap:
           name: caddyfile
+      - name: ext-cert
+        secret:
+          secretName: caddy-tls
       securityContext:
         runAsUser: 4146
         runAsGroup: 4146
@@ -52,4 +55,7 @@ spec:
           readOnly: true
         - name: caddyfile
           mountPath: /etc/caddy
+          readOnly: true
+        - name: ext-cert
+          mountPath: /ext-cert
           readOnly: true

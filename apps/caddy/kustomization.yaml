@@ -1,6 +1,7 @@
 resources:
 - namespace.yaml
 - host-volume.yaml
+- cert.yaml
 - deployment.yaml
 - service.yaml
 - routes.yaml

@@ -6,7 +6,7 @@ metadata:
 spec:
   parentRefs:
   - kind: Gateway
-    name: default-gateway
+    name: non-terminating-gateway
     namespace: default
   hostnames:
   - psquid.net
