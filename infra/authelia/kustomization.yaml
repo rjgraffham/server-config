@@ -2,5 +2,7 @@ resources:
 - namespace.yaml
 - host-volume.yaml
 - database.yaml
+- redis.yaml
+- service-redis.yaml
 - helm-repo.yaml
 - helm-release.yaml
