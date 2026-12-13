@@ -1,0 +1,13 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: web-secure
+  namespace: caddy
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: web-secure
+  validation:
+    hostname: psquid.net
+    wellKnownCACertificates: System
