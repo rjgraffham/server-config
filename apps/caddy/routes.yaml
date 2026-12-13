@@ -16,3 +16,22 @@ spec:
     - kind: Service
       name: web
       port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: TLSRoute
+metadata:
+  name: web-secure
+  namespace: caddy
+spec:
+  parentRefs:
+  - kind: Gateway
+    name: non-terminating-gateway
+    namespace: default
+  hostnames:
+  - psquid.net
+  - "*.psquid.net"
+  rules:
+  - backendRefs:
+    - kind: Service
+      name: web-secure
+      port: 443

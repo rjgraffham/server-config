@@ -10,3 +10,16 @@ spec:
   ports:
   - port: 80
     targetPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-secure
+  namespace: caddy
+spec:
+  type: ClusterIP
+  selector:
+    app: caddy
+  ports:
+  - port: 443
+    targetPort: 443

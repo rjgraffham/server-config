@@ -84,26 +84,20 @@ spec:
       namespaces:
         from: All
   - name: nt-https-bare-domain
-    protocol: HTTPS
+    protocol: TLS
     port: 8443
     hostname: psquid.net
     tls:
       mode: Passthrough
-      certificateRefs:
-      - kind: Secret
-        name: gateway-tls
     allowedRoutes:
       namespaces:
         from: All
   - name: nt-https-wildcard
-    protocol: HTTPS
+    protocol: TLS
     port: 8443
     hostname: "*.psquid.net"
     tls:
       mode: Passthrough
-      certificateRefs:
-      - kind: Secret
-        name: gateway-tls
     allowedRoutes:
       namespaces:
         from: All
