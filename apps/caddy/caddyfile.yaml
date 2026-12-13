@@ -87,23 +87,27 @@ data:
     music.psquid.net {
       import kubernetes_tls
 
-      # strip Remote-User if provided by client
-      request_header -Remote-User
-    
       # don't gate share URLs (public) or subsonic API
       # (implements basic auth itself with tokens)
       @protected not path /share/* /rest/*
     
-      forward_auth @protected authelia.authelia.svc.cluster.local {
-        uri /api/authz/forward-auth
-        copy_headers Remote-User
-      }
+      # route block wrapper to prevent the header strip being reordered
+      # after forward_auth (removing the copied header)
+      route {
+        # strip all Remote- headers if provided by client
+        request_header -Remote-*
     
-      reverse_proxy web.navidrome.svc.cluster.local {
-        # strip authelia auth cookie from proxied traffic,
-        # as only the forward auth needs it
-        # (would need updating if we change the cookie name)
-        header_up Cookie "authelia_session=[^;]+" "authelia_session=_"
+        forward_auth @protected authelia.authelia.svc.cluster.local {
+          uri /api/authz/forward-auth
+          copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
+        }
+    
+        reverse_proxy web.navidrome.svc.cluster.local {
+          # strip authelia auth cookie from proxied traffic,
+          # as only the forward auth needs it
+          # (would need updating if we change the cookie name)
+          header_up Cookie "authelia_session=[^;]+" "authelia_session=_"
+        }
       }
     }
     
