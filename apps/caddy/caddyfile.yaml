@@ -52,7 +52,7 @@ data:
       file_server browse
     }
 
-    abs.psquid.net, kavita.psquid.net, linkding.psquid.net, reader.psquid.net, yomi.psquid.net, git.psquid.net, jellyfin.psquid.net {
+    abs.psquid.net, kavita.psquid.net, linkding.psquid.net, yomi.psquid.net, git.psquid.net, jellyfin.psquid.net {
         # all sites expected to be served by ingresses - i.e., if it got here, that ingress is down
       import kubernetes_tls
 
@@ -106,6 +106,25 @@ data:
           # strip authelia auth cookie from proxied traffic,
           # as only the forward auth needs it
           # (would need updating if we change the cookie name)
+          header_up Cookie "authelia_session=[^;]+" "authelia_session=_"
+        }
+      }
+    }
+    
+    reader.psquid.net {
+      import kubernetes_tls
+
+      route {
+        # strip all Remote- headers if provided by client
+        request_header -Remote-*
+    
+        forward_auth authelia.authelia.svc.cluster.local {
+          uri /api/authz/forward-auth
+          copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
+        }
+    
+        reverse_proxy web.miniflux.svc.cluster.local {
+          # strip authelia auth cookie from proxied traffic
           header_up Cookie "authelia_session=[^;]+" "authelia_session=_"
         }
       }

@@ -2,7 +2,6 @@ resources:
 - namespace.yaml
 - deployment.yaml
 - service.yaml
-- routes.yaml
 - environment.yaml
 - database.yaml
 - vpa.yaml
