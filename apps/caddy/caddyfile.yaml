@@ -11,7 +11,7 @@ data:
     }
     
     (kubernetes_tls) {
-      include kubernetes_tls
+      import kubernetes_tls
     }
     
     :1234 {
@@ -20,20 +20,20 @@ data:
     }
     
     www.psquid.net {
-      include kubernetes_tls
+      import kubernetes_tls
 
       redir https://{labels.1}.{labels.0}{uri}
     }
     
     psquid.net {
-      include kubernetes_tls
+      import kubernetes_tls
 
       root /srv/sites/www.psquid.net
       file_server
     }
     
     dl.psquid.net {
-      include kubernetes_tls
+      import kubernetes_tls
 
       @cors-all path /uikit/* *.eot *.ttf *.woff *.woff2
     
@@ -46,7 +46,7 @@ data:
     }
     
     dl-public.psquid.net {
-      include kubernetes_tls
+      import kubernetes_tls
 
       root /srv/sites/dl-public.psquid.net/html
       file_server browse
@@ -54,7 +54,7 @@ data:
 
     abs.psquid.net, kavita.psquid.net, linkding.psquid.net, reader.psquid.net, yomi.psquid.net, git.psquid.net, jellyfin.psquid.net {
         # all sites expected to be served by ingresses - i.e., if it got here, that ingress is down
-      include kubernetes_tls
+      import kubernetes_tls
 
       handle /sitespecial.css {
         root * /srv/sites/html
@@ -70,7 +70,7 @@ data:
 
     ha.psquid.net, immich.psquid.net {
         # formerly present but now retired sites
-      include kubernetes_tls
+      import kubernetes_tls
 
       handle /sitespecial.css {
         root * /srv/sites/html
@@ -85,7 +85,7 @@ data:
     }
     
     music.psquid.net {
-      include kubernetes_tls
+      import kubernetes_tls
 
       # strip Remote-User if provided by client
       request_header -Remote-User
@@ -109,7 +109,7 @@ data:
     
     * {
       # catchall for any request not matched by a vhost above
-      include kubernetes_tls
+      import kubernetes_tls
 
       handle /sitespecial.css {
         root * /srv/sites/html
