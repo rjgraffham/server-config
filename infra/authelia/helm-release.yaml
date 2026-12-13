@@ -70,6 +70,9 @@ spec:
           - 'psquid.net'
           - '*.psquid.net'
           policy: 'one_factor'
+        - domain:
+          - 'music.psquid.net'
+          policy: 'two_factor'
       session:
         redis:
           host: 'redis://redis.authelia.svc.cluster.local:6379/1'

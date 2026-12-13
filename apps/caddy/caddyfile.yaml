@@ -40,7 +40,7 @@ data:
       file_server browse
     }
 
-    http://abs.psquid.net, http://kavita.psquid.net, http://linkding.psquid.net, http://reader.psquid.net, http://music.psquid.net, http://yomi.psquid.net, http://git.psquid.net, http://jellyfin.psquid.net {
+    http://abs.psquid.net, http://kavita.psquid.net, http://linkding.psquid.net, http://reader.psquid.net, http://yomi.psquid.net, http://git.psquid.net, http://jellyfin.psquid.net {
         # all sites expected to be served by ingresses - i.e., if it got here, that ingress is down
       handle /sitespecial.css {
         root * /srv/sites/html
@@ -65,6 +65,27 @@ data:
         root * /srv/sites/html
         rewrite * retired.html
         file_server
+      }
+    }
+    
+    http://music.psquid.net {
+      # strip Remote-User if provided by client
+      request_header -Remote-User
+    
+      # don't gate share URLs (public) or subsonic API
+      # (implements basic auth itself with tokens)
+      @protected not path /share/* /rest/*
+    
+      forward_auth @protected authelia.authelia.svc.cluster.local {
+        uri /api/authz/forward-auth
+        copy_headers Remote-User
+      }
+    
+      reverse_proxy web.navidrome.svc.cluster.local {
+        # strip authelia auth cookie from proxied traffic,
+        # as only the forward auth needs it
+        # (would need updating if we change the cookie name)
+        header_up Cookie "authelia_session=[^;]+" "authelia_session=_"
       }
     }
     
