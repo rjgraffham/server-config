@@ -11,7 +11,7 @@ data:
     }
     
     (kubernetes_tls) {
-      import kubernetes_tls
+      tls /ext-cert/tls.crt /ext-cert/tls.key
     }
     
     :1234 {
