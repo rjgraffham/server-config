@@ -21,7 +21,7 @@ spec:
           name: ddclient-config
       containers:
       - name: app
-        image: ghcr.io/rjgraffham/ddclient-k8s:latest@sha256:c2666ee419528ac9637e2ad20ccdc5107f240f08bb583f8c927f97904f941f41
+        image: ghcr.io/rjgraffham/ddclient-k8s:latest@sha256:5a08823953bb0a2233ed5f745ee8a0f65d032c4bf3fcd101527fafce80f70cff
         envFrom:
         - secretRef:
             name: cloudflare-psquid-net
